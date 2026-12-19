@@ -45,8 +45,8 @@ internal sealed class KubernetesClient : IKubernetesClient
 
 		foreach (var item in nodeMetricsList.Items)
 		{
-			var usageCPUInM = ParseUsage(item.Usage, "cpu", 1000000.0m);
-			var usageMemoryInMi = ParseUsage(item.Usage, "memory", 1024.0m);
+			var usageCPUInM = ParseUsage(item.Usage, "cpu", 0.001m);
+			var usageMemoryInMi = ParseUsage(item.Usage, "memory", 1048576m);
 
 			yield return new NodeMetricsCstm(
 				item.Metadata.Name,
@@ -66,8 +66,8 @@ internal sealed class KubernetesClient : IKubernetesClient
 			var containers = new List<PodMetricsContainer>();
 			foreach (var container in item.Containers)
 			{
-				var usageCPUInM = ParseUsage(container.Usage, "cpu", 1000000.0m);
-				var usageMemoryInMi = ParseUsage(container.Usage, "memory", 1024.0m);
+				var usageCPUInM = ParseUsage(container.Usage, "cpu", 0.001m);
+				var usageMemoryInMi = ParseUsage(container.Usage, "memory", 1048576m);
 
 				containers.Add(new PodMetricsContainer(
 					container.Name,
@@ -286,16 +286,13 @@ internal sealed class KubernetesClient : IKubernetesClient
 		}
 	}
 
+	/// <summary>
+	/// 取得資源用量並換算單位。
+	/// <see cref="ResourceQuantity.ToDecimal"/> 回傳基本單位（cpu：core，memory：byte），會正確處理 n / m / Ki / Mi 等各種後綴。
+	/// </summary>
+	/// <param name="divisor">基本單位的除數，例如 cpu 換算 millicore 用 0.001m、memory 換算 Mi 用 1048576m。</param>
 	private static decimal ParseUsage(IDictionary<string, ResourceQuantity> usage, string key, decimal divisor)
-	{
-		if (usage.TryGetValue(key, out var value))
-		{
-			if (long.TryParse(value.Value.Replace("n", "").Replace("Ki", ""), out var parsedValue))
-			{
-				return parsedValue / divisor;
-			}
-		}
-
-		return 0.0m;
-	}
+		=> usage.TryGetValue(key, out var value) && value is not null
+			? value.ToDecimal() / divisor
+			: 0.0m;
 }

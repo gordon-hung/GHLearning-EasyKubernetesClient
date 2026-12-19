@@ -1,0 +1,19 @@
+﻿<Project>
+
+  <!-- 所有專案共通設定；升級 .NET 版本時只需修改此處 -->
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <!-- 測試專案（專案名稱以 Test / Tests 結尾） -->
+  <PropertyGroup Condition="$(MSBuildProjectName.EndsWith('Tests')) Or $(MSBuildProjectName.EndsWith('Test'))">
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup Condition="$(MSBuildProjectName.EndsWith('Tests')) Or $(MSBuildProjectName.EndsWith('Test'))">
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,14 @@
+# Normalize all text files to LF, in the repository and in the working tree,
+# regardless of each machine's core.autocrlf setting.
+* text=auto eol=lf
+
+# Binary files: never convert line endings or diff as text.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.xlsx binary
+*.db binary
+*.db-shm binary
+*.db-wal binary

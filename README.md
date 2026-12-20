@@ -1,29 +1,70 @@
-# GHLearning-EasyKubernetesClient
+# ghlearning-easykubernetesclient
 
-# Github
+**English** | [繁體中文](README.zh-TW.md)
 
-[![Github Actions Build](https://img.shields.io/badge/kubernetes%20client-beta-green.svg?style=flat&colorA=306CE8)](https://github.com/kubernetes-client/csharp)
+An ASP.NET Core Web API that manages a Kubernetes cluster with the official C# client, [KubernetesClient](https://github.com/kubernetes-client/csharp). It lists namespaces and pods, reads node and pod metrics, scales and restarts deployments, and manages HorizontalPodAutoscalers.
 
-# Usage
+## Endpoints
 
-[![KubernetesClient](https://img.shields.io/nuget/v/KubernetesClient)](https://www.nuget.org/packages/KubernetesClient/)
+All endpoints are under `/api/K8s`.
+
+| Method | Path | Description |
+|---|---|---|
+| `GET` | `/api/K8s` | List namespaces |
+| `GET` | `/api/K8s/{namespaceName}` | List the pods (with their deployments) in a namespace |
+| `GET` | `/api/K8s/Nodes/Metrics` | Node CPU / memory usage (requires metrics-server) |
+| `GET` | `/api/K8s/Pods/Metrics` | Pod CPU / memory usage, optionally filtered by `namespaceName` (requires metrics-server) |
+| `PATCH` | `/api/K8s/{namespaceName}/{deploymentName}/Replicas` | Scale a deployment |
+| `POST` | `/api/K8s/{namespaceName}/{deploymentName}/Restart` | Rolling restart of a deployment |
+| `PATCH` | `/api/K8s/{namespaceName}/{deploymentName}/HorizontalPodAutoscaler` | Create or update an HPA |
+| `DELETE` | `/api/K8s/{namespaceName}/{deploymentName}/HorizontalPodAutoscaler` | Delete an HPA |
+
+API documentation is served with OpenAPI + Scalar.
+
+## Project structure
+
+| Project | Responsibility |
+|---|---|
+| `GHLearning.EasyKubernetesClient.Core` | `IKubernetesClient` abstraction and models |
+| `GHLearning.EasyKubernetesClient.Infrastructure` | `KubernetesClient` implementation on top of the `KubernetesClient` package, `KubernetesOptions` |
+| `GHLearning.EasyKubernetesClient.WebApi` | `KubernetesController`, `Program.cs` |
+
+## Configuration
+
+`appsettings.json`:
+
+```json
+"Kubernetes": {
+  "KubeconfigPath": "",
+  "CurrentContext": ""
+}
+```
+
+The client is created with `KubernetesClientConfiguration.BuildConfigFromConfigFile(KubeconfigPath, CurrentContext)`. When `KubeconfigPath` is empty it falls back to the default kubeconfig location for the operating system; when `CurrentContext` is empty it falls back to the context named `default`.
+
+## Getting started
+
+Prerequisites: [.NET 11 SDK](https://dotnet.microsoft.com/download) and access to a cluster (for example kind, see [ghlearning-kubernetes-helm](https://github.com/gordon-hung/ghlearning-kubernetes-helm)).
+
+```bash
+dotnet build
+dotnet run --project src/GHLearning.EasyKubernetesClient.WebApi
+```
+
+## About the KubernetesClient library
 
 ```sh
 dotnet add package KubernetesClient
 ```
 
-## Authentication/Configuration
-You should be able to use a standard KubeConfig file with this library,
-see the `BuildConfigFromConfigFile` function below. Most authentication
-methods are currently supported, but a few are not, see the
-[known-issues](https://github.com/kubernetes-client/csharp#known-issues).
+### Authentication / configuration
 
-You should also be able to authenticate with the in-cluster service
-account using the `InClusterConfig` function shown below.
+You can use a standard kubeconfig file through `BuildConfigFromConfigFile`. Most authentication methods are supported; see the [known issues](https://github.com/kubernetes-client/csharp#known-issues) for the exceptions. Inside a cluster, authenticate with the service account through `InClusterConfig`.
 
-## Monitoring
-Metrics are built in to HttpClient using System.Diagnostics.DiagnosticsSource.
-https://learn.microsoft.com/en-us/dotnet/core/diagnostics/built-in-metrics-system-net
+### Monitoring
 
-There are many ways these metrics can be consumed/exposed but that decision is up to the application, not KubernetesClient itself.
-https://learn.microsoft.com/en-us/dotnet/core/diagnostics/metrics-collection
+Metrics are built into `HttpClient` through `System.Diagnostics.DiagnosticSource`; see [built-in networking metrics](https://learn.microsoft.com/dotnet/core/diagnostics/built-in-metrics-system-net). How they are collected or exposed is up to the application, see [metrics collection](https://learn.microsoft.com/dotnet/core/diagnostics/metrics-collection).
+
+## For AI agents
+
+See [AGENTS.md](AGENTS.md) for repository conventions and commands.

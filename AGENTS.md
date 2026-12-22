@@ -23,21 +23,25 @@ The README explains what this sample demonstrates, how it is organised and how t
   - `src/GHLearning.EasyKubernetesClient.Core/GHLearning.EasyKubernetesClient.Core.csproj` (library/app)
   - `src/GHLearning.EasyKubernetesClient.Infrastructure/GHLearning.EasyKubernetesClient.Infrastructure.csproj` (library/app)
   - `src/GHLearning.EasyKubernetesClient.WebApi/GHLearning.EasyKubernetesClient.WebApi.csproj` (web)
+  - `tests/GHLearning.EasyKubernetesClient.InfrastructureTests/GHLearning.EasyKubernetesClient.InfrastructureTests.csproj` (tests)
+  - `tests/GHLearning.EasyKubernetesClient.WebApiTests/GHLearning.EasyKubernetesClient.WebApiTests.csproj` (tests)
 
 ## Build and test
 
 ```bash
 dotnet restore
 dotnet build
+dotnet test
 ```
 
-This repository has no test projects. At minimum, make sure `dotnet build` succeeds without new warnings.
+Tests must stay isolated: never connect to a real Kubernetes cluster or any other external service. Replace clients with substitutes or in-memory implementations, and start the app through `IsolatedAppFactory`. Keep line coverage at 80% or above, and make sure `dotnet build` succeeds without new warnings.
 
-CI runs on GitHub Actions: `.github/workflows/dotnet.yml`. Keep the `dotnet-version` in every workflow in line with the target framework.
+CI runs on GitHub Actions: `.github/workflows/codecov.yml`, `.github/workflows/dotnet.yml`. Keep the `dotnet-version` in every workflow in line with the target framework.
 
 ## Conventions
 
 - Follow the existing code style and `.editorconfig` (when present). Match the surrounding code before introducing new patterns.
 - Async methods end with `Async`; interfaces start with `I`; prefer constructor injection.
+- Tests use xUnit + NSubstitute. Do not introduce other test or mocking frameworks (NUnit, MSTest, Moq, FakeItEasy). Add or update tests together with behaviour changes.
 - Values in `appsettings*.json` are local development samples. Never commit real secrets, tokens or connection strings.
 - Commit messages follow Conventional Commits (`feat:`, `fix:`, `refactor:`, `docs:`, `chore:`, `ci:`).

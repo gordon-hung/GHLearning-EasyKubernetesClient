@@ -1,5 +1,7 @@
 # ghlearning-easykubernetesclient
 
+[![.NET](https://github.com/gordon-hung/ghlearning-easykubernetesclient/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/ghlearning-easykubernetesclient/actions/workflows/dotnet.yml) [![codecov](https://codecov.io/github/gordon-hung/ghlearning-easykubernetesclient/graph/badge.svg)](https://codecov.io/github/gordon-hung/ghlearning-easykubernetesclient)
+
 [English](README.md) | **繁體中文**
 
 以官方 C# 用戶端 [KubernetesClient](https://github.com/kubernetes-client/csharp) 管理 Kubernetes 叢集的 ASP.NET Core Web API。可列出 namespace 與 pod、讀取 node 與 pod 指標、調整 deployment 副本數與重新啟動，並管理 HorizontalPodAutoscaler。
@@ -48,8 +50,11 @@ API 文件以 OpenAPI + Scalar 提供。
 
 ```bash
 dotnet build
+dotnet test
 dotnet run --project src/GHLearning.EasyKubernetesClient.WebApi
 ```
+
+執行測試不需要叢集：`KubernetesClient` 連到本機 loopback 上的假 API 伺服器，Web API 則使用替身。
 
 ## 關於 KubernetesClient 函式庫
 

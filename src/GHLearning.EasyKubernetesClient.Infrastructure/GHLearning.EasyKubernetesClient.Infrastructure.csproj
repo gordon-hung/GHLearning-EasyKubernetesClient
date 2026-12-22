@@ -2,6 +2,8 @@
 
   <ItemGroup>
     <PackageReference Include="KubernetesClient" Version="21.0.41" />
+    <!-- KubernetesClient 21.0.41 間接引用 YamlDotNet 18.1.0（GHSA-r5w3-c3gf-w53h），直接指定已修正版本 -->
+    <PackageReference Include="YamlDotNet" Version="18.1.2" />
   </ItemGroup>
 
   <ItemGroup>

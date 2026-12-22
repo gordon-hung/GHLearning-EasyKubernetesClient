@@ -11,6 +11,12 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GHLearning.EasyKubernetesCl
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GHLearning.EasyKubernetesClient.Infrastructure", "src\GHLearning.EasyKubernetesClient.Infrastructure\GHLearning.EasyKubernetesClient.Infrastructure.csproj", "{D4B2F33C-10D1-14F0-3F79-109CB7FA1B33}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{0AB3BF05-4346-4AA6-1389-037BE0695223}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GHLearning.EasyKubernetesClient.InfrastructureTests", "tests\GHLearning.EasyKubernetesClient.InfrastructureTests\GHLearning.EasyKubernetesClient.InfrastructureTests.csproj", "{61B72936-6368-4F3F-A431-4230FB6D0AC8}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GHLearning.EasyKubernetesClient.WebApiTests", "tests\GHLearning.EasyKubernetesClient.WebApiTests\GHLearning.EasyKubernetesClient.WebApiTests.csproj", "{73544C92-B971-439F-994F-94C4BC7AF0EC}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -29,6 +35,14 @@ Global
 		{D4B2F33C-10D1-14F0-3F79-109CB7FA1B33}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{D4B2F33C-10D1-14F0-3F79-109CB7FA1B33}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{D4B2F33C-10D1-14F0-3F79-109CB7FA1B33}.Release|Any CPU.Build.0 = Release|Any CPU
+		{61B72936-6368-4F3F-A431-4230FB6D0AC8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{61B72936-6368-4F3F-A431-4230FB6D0AC8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{61B72936-6368-4F3F-A431-4230FB6D0AC8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{61B72936-6368-4F3F-A431-4230FB6D0AC8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{73544C92-B971-439F-994F-94C4BC7AF0EC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{73544C92-B971-439F-994F-94C4BC7AF0EC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{73544C92-B971-439F-994F-94C4BC7AF0EC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{73544C92-B971-439F-994F-94C4BC7AF0EC}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -37,6 +51,8 @@ Global
 		{46FC61F3-4917-B3CF-2836-1CC503A2B5FC} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
 		{991516F6-523E-BA96-6394-260029B4405F} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
 		{D4B2F33C-10D1-14F0-3F79-109CB7FA1B33} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+		{61B72936-6368-4F3F-A431-4230FB6D0AC8} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
+		{73544C92-B971-439F-994F-94C4BC7AF0EC} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {8E5B83C5-8A9B-4A4E-8390-5FAA20AABE90}

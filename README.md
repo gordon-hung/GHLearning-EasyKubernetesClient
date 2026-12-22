@@ -1,5 +1,7 @@
 # ghlearning-easykubernetesclient
 
+[![.NET](https://github.com/gordon-hung/ghlearning-easykubernetesclient/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/ghlearning-easykubernetesclient/actions/workflows/dotnet.yml) [![codecov](https://codecov.io/github/gordon-hung/ghlearning-easykubernetesclient/graph/badge.svg)](https://codecov.io/github/gordon-hung/ghlearning-easykubernetesclient)
+
 **English** | [繁體中文](README.zh-TW.md)
 
 An ASP.NET Core Web API that manages a Kubernetes cluster with the official C# client, [KubernetesClient](https://github.com/kubernetes-client/csharp). It lists namespaces and pods, reads node and pod metrics, scales and restarts deployments, and manages HorizontalPodAutoscalers.
@@ -48,8 +50,11 @@ Prerequisites: [.NET 11 SDK](https://dotnet.microsoft.com/download) and access t
 
 ```bash
 dotnet build
+dotnet test
 dotnet run --project src/GHLearning.EasyKubernetesClient.WebApi
 ```
+
+No cluster is needed for the tests: `KubernetesClient` talks to a fake API server on the loopback address, and the Web API uses a substitute.
 
 ## About the KubernetesClient library
 

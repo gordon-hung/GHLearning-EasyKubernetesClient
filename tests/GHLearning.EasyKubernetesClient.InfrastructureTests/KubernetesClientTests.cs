@@ -113,6 +113,47 @@ public sealed class KubernetesClientTests : IAsyncLifetime
 		Assert.Equal("kept", annotations["existing"]!.GetValue<string>());
 	}
 
+	[Theory]
+	[InlineData("""{ "labels": { "app": "web" } }""")]
+	[InlineData("null")]
+	public async Task Restart_Works_Without_Existing_Annotations(string metadata)
+	{
+		_api.Respond($"GET {Deployment}", 200, $$"""
+			{ "kind": "Deployment", "apiVersion": "apps/v1", "metadata": { "name": "web" }, "spec": { "selector": {}, "template": { "metadata": {{metadata}} } } }
+			""");
+		_api.Respond($"PUT {Deployment}", 200, "{}");
+
+		await _api.Client.RestartReplaceNamespacedDeploymentAsync("demo", "web");
+
+		Assert.NotNull(Body($"PUT {Deployment}")["spec"]!["template"]!["metadata"]!["annotations"]!["kubectl.kubernetes.io/restartedAt"]);
+	}
+
+	[Fact]
+	public async Task ListNamespacedPod_Accepts_Partial_Container_Resources()
+	{
+		_api.Respond("GET /api/v1/namespaces/demo/pods", 200, """
+			{
+				"kind": "PodList", "apiVersion": "v1",
+				"items": [ {
+					"metadata": { "name": "web-1", "namespace": "demo", "labels": {} },
+					"spec": { "nodeName": "node-1", "containers": [
+						{ "name": "cpu", "image": "web:1", "resources": { "requests": { "cpu": "100m" }, "limits": { "cpu": "1" } } },
+						{ "name": "memory", "image": "web:1", "resources": { "requests": { "memory": "64Mi" }, "limits": { "memory": "128Mi" } } }
+					] }
+				} ]
+			}
+			""");
+
+		var actual = Assert.Single(await _api.Client.ListNamespacedPodAsync("demo").ToArrayAsync());
+
+		Assert.Equal(
+			[
+				new PodContainer("cpu", "web:1", "100m", "0", "1", "0"),
+				new PodContainer("memory", "web:1", "0", "64Mi", "0", "128Mi")
+			],
+			actual.Containers);
+	}
+
 	[Fact]
 	public async Task Autoscaler_Is_Created_For_Deployment()
 	{

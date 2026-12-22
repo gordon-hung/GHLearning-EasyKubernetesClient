@@ -111,32 +111,13 @@ internal sealed class KubernetesClient : IKubernetesClient
 			var containers = new List<PodContainer>();
 			foreach (var container in item.Spec.Containers)
 			{
-				var requestsCPU = "0";
-				var requestsMemory = "0";
-				var limitsCPU = "0";
-				var limitsMemory = "0";
-				if (container.Resources != null)
-				{
-					if (container.Resources.Requests != null)
-					{
-						requestsCPU = container.Resources.Requests["cpu"]?.ToString();
-						requestsMemory = container.Resources.Requests["memory"]?.ToString();
-					}
-
-					if (container.Resources.Limits != null)
-					{
-						limitsCPU = container.Resources.Limits["cpu"]?.ToString();
-						limitsMemory = container.Resources.Limits["memory"]?.ToString();
-					}
-				}
-
 				containers.Add(new PodContainer(
 				ContainerName: container.Name,
 				ImageName: container.Image,
-				RequestsCPU: requestsCPU,
-				RequestsMemory: requestsMemory,
-				LimitsCPU: limitsCPU,
-				LimitsMemory: limitsMemory));
+				RequestsCPU: GetQuantity(container.Resources?.Requests, "cpu"),
+				RequestsMemory: GetQuantity(container.Resources?.Requests, "memory"),
+				LimitsCPU: GetQuantity(container.Resources?.Limits, "cpu"),
+				LimitsMemory: GetQuantity(container.Resources?.Limits, "memory")));
 			}
 
 			yield return new PodDeploy(
@@ -148,6 +129,9 @@ internal sealed class KubernetesClient : IKubernetesClient
 		}
 	}
 
+	private static string GetQuantity(IDictionary<string, ResourceQuantity>? quantities, string name)
+		=> quantities is not null && quantities.TryGetValue(name, out var quantity) ? $"{quantity}" : "0";
+
 	public async Task RestartReplaceNamespacedDeploymentAsync(string namespaceName, string deploymentName, CancellationToken cancellationToken = default)
 	{
 		var deployment = await _kubernetes.ReadNamespacedDeploymentAsync(
@@ -156,7 +140,9 @@ internal sealed class KubernetesClient : IKubernetesClient
 			cancellationToken: cancellationToken)
 			.ConfigureAwait(false);
 
-		deployment.Spec.Template.Metadata.Annotations["kubectl.kubernetes.io/restartedAt"] = _timeProvider.GetUtcNow().ToString("O");
+		var metadata = deployment.Spec.Template.Metadata ??= new V1ObjectMeta();
+		metadata.Annotations ??= new Dictionary<string, string>();
+		metadata.Annotations["kubectl.kubernetes.io/restartedAt"] = _timeProvider.GetUtcNow().ToString("O");
 
 		await _kubernetes.ReplaceNamespacedDeploymentAsync(
 			body: deployment,

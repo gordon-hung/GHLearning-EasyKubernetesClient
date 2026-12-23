@@ -1,0 +1,6 @@
+﻿@GHLearning.KubernetesClientSample.WebApi_HostAddress = http://localhost:5198
+
+GET {{GHLearning.KubernetesClientSample.WebApi_HostAddress}}/info/
+Accept: application/json
+
+###

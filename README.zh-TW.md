@@ -1,6 +1,6 @@
-# ghlearning-easykubernetesclient
+# ghlearning-kubernetes-client-sample
 
-[![.NET](https://github.com/gordon-hung/ghlearning-easykubernetesclient/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/ghlearning-easykubernetesclient/actions/workflows/dotnet.yml) [![codecov](https://codecov.io/github/gordon-hung/ghlearning-easykubernetesclient/graph/badge.svg)](https://codecov.io/github/gordon-hung/ghlearning-easykubernetesclient)
+[![.NET](https://github.com/gordon-hung/ghlearning-kubernetes-client-sample/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/ghlearning-kubernetes-client-sample/actions/workflows/dotnet.yml) [![codecov](https://codecov.io/github/gordon-hung/ghlearning-kubernetes-client-sample/graph/badge.svg)](https://codecov.io/github/gordon-hung/ghlearning-kubernetes-client-sample)
 
 [English](README.md) | **繁體中文**
 
@@ -27,9 +27,9 @@ API 文件以 OpenAPI + Scalar 提供。
 
 | 專案 | 職責 |
 |---|---|
-| `GHLearning.EasyKubernetesClient.Core` | `IKubernetesClient` 抽象與模型 |
-| `GHLearning.EasyKubernetesClient.Infrastructure` | 以 `KubernetesClient` 套件實作的 `KubernetesClient`、`KubernetesOptions` |
-| `GHLearning.EasyKubernetesClient.WebApi` | `KubernetesController`、`Program.cs` |
+| `GHLearning.KubernetesClientSample.Core` | `IKubernetesClient` 抽象與模型 |
+| `GHLearning.KubernetesClientSample.Infrastructure` | 以 `KubernetesClient` 套件實作的 `KubernetesClient`、`KubernetesOptions` |
+| `GHLearning.KubernetesClientSample.WebApi` | `KubernetesController`、`Program.cs` |
 
 ## 設定
 
@@ -51,7 +51,7 @@ API 文件以 OpenAPI + Scalar 提供。
 ```bash
 dotnet build
 dotnet test
-dotnet run --project src/GHLearning.EasyKubernetesClient.WebApi
+dotnet run --project src/GHLearning.KubernetesClientSample.WebApi
 ```
 
 執行測試不需要叢集：`KubernetesClient` 連到本機 loopback 上的假 API 伺服器，Web API 則使用替身。

@@ -1,4 +1,4 @@
-﻿namespace GHLearning.EasyKubernetesClient.Core;
+﻿namespace GHLearning.KubernetesClientSample.Core;
 
 public record NamespaceCstm(
 	string Name,

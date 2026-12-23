@@ -1,15 +1,15 @@
 using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
-using GHLearning.EasyKubernetesClient.Core;
-using GHLearning.EasyKubernetesClient.WebApi.Controllers;
+using GHLearning.KubernetesClientSample.Core;
+using GHLearning.KubernetesClientSample.WebApi.Controllers;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.TestHost;
 using Microsoft.Extensions.DependencyInjection;
 using NSubstitute;
 
-namespace GHLearning.EasyKubernetesClient.WebApiTests;
+namespace GHLearning.KubernetesClientSample.WebApiTests;
 
 public sealed class WebApiTests : IDisposable
 {

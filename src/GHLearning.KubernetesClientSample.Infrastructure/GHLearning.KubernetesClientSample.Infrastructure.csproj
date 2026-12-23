@@ -7,7 +7,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\GHLearning.EasyKubernetesClient.Core\GHLearning.EasyKubernetesClient.Core.csproj" />
+    <ProjectReference Include="..\GHLearning.KubernetesClientSample.Core\GHLearning.KubernetesClientSample.Core.csproj" />
   </ItemGroup>
 
 </Project>

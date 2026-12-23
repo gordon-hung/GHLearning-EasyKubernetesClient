@@ -1,12 +1,15 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
 	<ItemGroup>
+		<FrameworkReference Include="Microsoft.AspNetCore.App" />
+	</ItemGroup>
+
+	<ItemGroup>
 		<PackageReference Include="coverlet.collector" Version="10.1.1">
 			<PrivateAssets>all</PrivateAssets>
 			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
 		</PackageReference>
 		<PackageReference Include="JunitXml.TestLogger" Version="8.1.0" />
-		<PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" Version="11.0.1" />
 		<PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
 		<PackageReference Include="NSubstitute" Version="6.2.0" />
 		<PackageReference Include="xunit" Version="2.9.3" />
@@ -17,7 +20,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<ProjectReference Include="..\..\src\GHLearning.EasyKubernetesClient.WebApi\GHLearning.EasyKubernetesClient.WebApi.csproj" />
+		<ProjectReference Include="..\..\src\GHLearning.KubernetesClientSample.Infrastructure\GHLearning.KubernetesClientSample.Infrastructure.csproj" />
 	</ItemGroup>
 
 </Project>

@@ -3,9 +3,9 @@ using k8s;
 using k8s.Autorest;
 using k8s.Models;
 using Microsoft.Extensions.Options;
-using GHLearning.EasyKubernetesClient.Core;
+using GHLearning.KubernetesClientSample.Core;
 
-namespace GHLearning.EasyKubernetesClient.Infrastructure;
+namespace GHLearning.KubernetesClientSample.Infrastructure;
 
 internal sealed class KubernetesClient : IKubernetesClient
 {

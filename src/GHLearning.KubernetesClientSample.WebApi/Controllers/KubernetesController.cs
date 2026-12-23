@@ -1,9 +1,9 @@
-﻿using GHLearning.EasyKubernetesClient.Core;
-using GHLearning.EasyKubernetesClient.WebApi.ViewModels;
+﻿using GHLearning.KubernetesClientSample.Core;
+using GHLearning.KubernetesClientSample.WebApi.ViewModels;
 
 using Microsoft.AspNetCore.Mvc;
 
-namespace GHLearning.EasyKubernetesClient.WebApi.Controllers;
+namespace GHLearning.KubernetesClientSample.WebApi.Controllers;
 
 [Route("api/K8s")]
 [ApiController]

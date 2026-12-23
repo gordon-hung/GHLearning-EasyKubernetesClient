@@ -1,4 +1,4 @@
-﻿namespace GHLearning.EasyKubernetesClient.Infrastructure;
+﻿namespace GHLearning.KubernetesClientSample.Infrastructure;
 
 public record KubernetesOptions
 {

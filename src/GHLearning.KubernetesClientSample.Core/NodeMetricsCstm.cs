@@ -1,4 +1,4 @@
-﻿namespace GHLearning.EasyKubernetesClient.Core;
+﻿namespace GHLearning.KubernetesClientSample.Core;
 
 public record NodeMetricsCstm(
 	string Node,

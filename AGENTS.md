@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Instructions for AI coding agents (Codex, Claude Code, GitHub Copilot, Cursor and similar tools) working in **ghlearning-easykubernetesclient**.
+Instructions for AI coding agents (Codex, Claude Code, GitHub Copilot, Cursor and similar tools) working in **ghlearning-kubernetes-client-sample**.
 
 ## Read the README first
 
@@ -15,16 +15,16 @@ The README explains what this sample demonstrates, how it is organised and how t
 
 ## Repository facts
 
-- GitHub: `gordon-hung/ghlearning-easykubernetesclient`
-- Solution: `GHLearning.EasyKubernetesClient.sln`
+- GitHub: `gordon-hung/ghlearning-kubernetes-client-sample`
+- Solution: `GHLearning.KubernetesClientSample.sln`
 - Target framework: .NET 11 (`net11.0`), defined once in `Directory.Build.props` together with `ImplicitUsings` and `Nullable`. Do not add `<TargetFramework>` to individual project files.
 - Root namespace: `GHLearning.*`. Keep namespaces aligned with project and folder names.
 - Projects:
-  - `src/GHLearning.EasyKubernetesClient.Core/GHLearning.EasyKubernetesClient.Core.csproj` (library/app)
-  - `src/GHLearning.EasyKubernetesClient.Infrastructure/GHLearning.EasyKubernetesClient.Infrastructure.csproj` (library/app)
-  - `src/GHLearning.EasyKubernetesClient.WebApi/GHLearning.EasyKubernetesClient.WebApi.csproj` (web)
-  - `tests/GHLearning.EasyKubernetesClient.InfrastructureTests/GHLearning.EasyKubernetesClient.InfrastructureTests.csproj` (tests)
-  - `tests/GHLearning.EasyKubernetesClient.WebApiTests/GHLearning.EasyKubernetesClient.WebApiTests.csproj` (tests)
+  - `src/GHLearning.KubernetesClientSample.Core/GHLearning.KubernetesClientSample.Core.csproj` (library/app)
+  - `src/GHLearning.KubernetesClientSample.Infrastructure/GHLearning.KubernetesClientSample.Infrastructure.csproj` (library/app)
+  - `src/GHLearning.KubernetesClientSample.WebApi/GHLearning.KubernetesClientSample.WebApi.csproj` (web)
+  - `tests/GHLearning.KubernetesClientSample.InfrastructureTests/GHLearning.KubernetesClientSample.InfrastructureTests.csproj` (tests)
+  - `tests/GHLearning.KubernetesClientSample.WebApiTests/GHLearning.KubernetesClientSample.WebApiTests.csproj` (tests)
 
 ## Build and test
 
